@@ -1,6 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
 
-const userName = "Aarav";
+const userName = "Aaqib";
 
 function tick() {
   const now = new Date();
