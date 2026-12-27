@@ -90,3 +90,17 @@ function render() {
 }
 
 render();
+
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+
+  $("#theme").textContent = dark ? "Light mode" : "Dark mode";
+
+  localStorage.setItem("az.dark", String(dark));
+}
+
+applyTheme(localStorage.getItem("az.dark") === "true");
+
+$("#theme").onclick = () => {
+  applyTheme(!document.body.classList.contains("dark"));
+};

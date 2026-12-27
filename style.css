@@ -141,3 +141,12 @@ input:checked + span {
 section {
   margin-top: 40px;
 }
+
+body.dark {
+  --page: #101426;
+  --panel: #1b223a;
+  --ink: #f3f5ff;
+  --muted: #bcc6e0;
+  --line: #394465;
+  --accent: #b9aaff;
+}
