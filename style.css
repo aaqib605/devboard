@@ -137,3 +137,7 @@ input:checked + span {
   color: var(--accent);
   font-weight: 600;
 }
+
+section {
+  margin-top: 40px;
+}
