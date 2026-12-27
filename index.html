@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DevBoard</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="script.js"></script>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <strong>AZ / WORKSPACE</strong>
+        <time></time>
+      </header>
+
+      <h1>DevBoard</h1>
+
+      <p id="hello">Ready for your next task?</p>
+
+      <section>
+        <h2>Today's tasks</h2>
+
+        <form>
+          <input
+            aria-label="New task"
+            placeholder="What will you work on?"
+            maxlength="100"
+            required
+          />
+
+          <button>Add task</button>
+        </form>
+
+        <ul></ul>
+
+        <p id="empty">Your list is clear. Add a task to begin.</p>
+      </section>
+    </main>
+  </body>
+</html>
