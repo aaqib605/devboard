@@ -46,7 +46,6 @@ $("form").onsubmit = (event) => {
 };
 
 function render() {
-  $("ul").hidden = true;
   $("ul").replaceChildren();
 
   $("#empty").hidden = tasks.length > 0;
