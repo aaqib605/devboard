@@ -23,3 +23,70 @@ function tick() {
 tick();
 
 setInterval(tick, 1000);
+
+const tasks = JSON.parse(localStorage.getItem("az.tasks") || "[]");
+
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+
+  const field = $("form input");
+
+  const title = field.value.trim();
+
+  if (!title) return;
+
+  tasks.push({
+    title,
+    done: false,
+  });
+
+  field.value = "";
+
+  render();
+};
+
+function render() {
+  $("ul").replaceChildren();
+
+  $("#empty").hidden = tasks.length > 0;
+
+  tasks.forEach((task, index) => {
+    const row = document.createElement("li");
+
+    const label = document.createElement("label");
+
+    const box = document.createElement("input");
+
+    box.type = "checkbox";
+
+    box.checked = task.done;
+
+    box.onchange = () => {
+      task.done = box.checked;
+      render();
+    };
+
+    const name = document.createElement("span");
+
+    name.textContent = task.title;
+
+    const remove = document.createElement("button");
+
+    remove.textContent = "Delete";
+
+    remove.onclick = () => {
+      tasks.splice(index, 1);
+      render();
+    };
+
+    label.append(box, name);
+
+    row.append(label, remove);
+
+    $("ul").append(row);
+  });
+
+  localStorage.setItem("az.tasks", JSON.stringify(tasks));
+}
+
+render();
