@@ -46,6 +46,9 @@ $("form").onsubmit = (event) => {
 };
 
 function render() {
+  const done = tasks.filter((task) => task.done).length;
+
+  $("#count").textContent = `${done} of ${tasks.length} complete`;
   $("ul").replaceChildren();
 
   $("#empty").hidden = tasks.length > 0;
