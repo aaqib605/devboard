@@ -37,6 +37,11 @@ header {
   flex-wrap: wrap;
 }
 
+form {
+  flex-direction: column;
+  align-items: stretch;
+}
+
 strong,
 time {
   font: bold 14px monospace;
@@ -56,7 +61,7 @@ p {
 
 section {
   background: var(--panel);
-  margin-top: 32px;
+  margin-top: 40px;
   padding: clamp(16px, 4vw, 34px);
   border-radius: 20px;
   box-shadow: 0 16px 50px #17205210;
@@ -82,11 +87,16 @@ button {
   font-size: 15px;
 }
 
-form input,
+form input {
+  width: 100%;
+  min-width: 0;
+}
+
 label {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  flex-wrap: wrap;
 }
 
 form button {
@@ -113,6 +123,7 @@ li {
 li button {
   color: var(--muted);
   padding: 5px 10px;
+  flex-shrink: 0;
 }
 
 label input {
@@ -127,6 +138,21 @@ input:checked + span {
   color: var(--muted);
 }
 
+.deadline {
+  margin-left: auto;
+  font: 13px monospace;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+input:checked ~ .deadline {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
 #empty {
   padding: 20px 0;
   text-align: center;
@@ -138,10 +164,6 @@ input:checked + span {
   font-weight: 600;
 }
 
-section {
-  margin-top: 40px;
-}
-
 body.dark {
   --page: #101426;
   --panel: #1b223a;
@@ -149,4 +171,5 @@ body.dark {
   --muted: #bcc6e0;
   --line: #394465;
   --accent: #b9aaff;
+  color-scheme: dark;
 }

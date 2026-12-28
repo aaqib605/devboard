@@ -29,18 +29,22 @@ const tasks = JSON.parse(localStorage.getItem("az.tasks") || "[]");
 $("form").onsubmit = (event) => {
   event.preventDefault();
 
-  const field = $("form input");
+  const field = $("#task-title");
+  const dateField = $("#task-date");
 
   const title = field.value.trim();
+  const due = dateField.value;
 
-  if (!title) return;
+  if (!title || !due) return;
 
   tasks.push({
     title,
+    due,
     done: false,
   });
 
   field.value = "";
+  dateField.value = "";
 
   render();
 };
@@ -59,30 +63,38 @@ function render() {
     const label = document.createElement("label");
 
     const box = document.createElement("input");
-
     box.type = "checkbox";
-
     box.checked = task.done;
-
     box.onchange = () => {
       task.done = box.checked;
       render();
     };
 
     const name = document.createElement("span");
-
     name.textContent = task.title;
 
+    label.append(box, name);
+
+    if (task.due) {
+      const deadline = document.createElement("small");
+      deadline.className = "deadline";
+
+      const [year, month, day] = task.due.split("-").map(Number);
+      const formatted = new Date(year, month - 1, day).toLocaleDateString(
+        "en-GB",
+        { day: "numeric", month: "short" ,year: "numeric"}
+      );
+
+      deadline.textContent = `Due ${formatted}`;
+      label.append(deadline);
+    }
+
     const remove = document.createElement("button");
-
     remove.textContent = "Delete";
-
     remove.onclick = () => {
       tasks.splice(index, 1);
       render();
     };
-
-    label.append(box, name);
 
     row.append(label, remove);
 
